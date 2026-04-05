@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .tg-container { border: 2px solid var(--tg-theme-button-color); border-radius: 15px; padding: 20px; }
+        .btn { background: var(--tg-theme-button-color); color: var(--tg-theme-button-text-color); border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; font-size: 18px; }
+        .result-item { background: var(--tg-theme-secondary-bg-color); margin: 10px 0; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; }
+        .team-tag { color: var(--tg-theme-link-color); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="tg-container">
+        <h2 id="title">🏆 상권 배틀 추첨</h2>
+        <button class="btn" onclick="startDraw()">랜덤 추첨 시작</button>
+        <div id="display"></div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // 화면 꽉 차게 확장
+
+        function startDraw() {
+            const members = ["김병찬", "김선빈", "배선열", "송의석", "최영일", "임수환", "조승호"];
+            const teams = ["A팀", "B팀", "C팀", "D팀", "E팀", "F팀", "G팀"];
+            
+            members.sort(() => Math.random() - 0.5);
+            teams.sort(() => Math.random() - 0.5);
+
+            const display = document.getElementById('display');
+            display.innerHTML = "";
+            
+            members.forEach((m, i) => {
+                display.innerHTML += `
+                    <div class="result-item">
+                        <span>👤 ${m}</span>
+                        <span class="team-tag">${teams[i]}</span>
+                    </div>`;
+            });
+            
+            // 텔레그램 햅틱 피드백 (진동)
+            tg.HapticFeedback.notificationOccurred('success');
+        }
+    </script>
+</body>
+</html>
